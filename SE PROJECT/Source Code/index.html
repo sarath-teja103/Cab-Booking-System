@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cab Booking System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">CabGo</span>
+      <span class="brand-sub">Cab Booking System</span>
+    </div>
+    <nav id="nav" class="nav hidden" aria-label="Main navigation">
+      <button type="button" class="nav-btn" data-view="booking">Book a cab</button>
+      <button type="button" class="nav-btn" data-view="history">My bookings</button>
+      <button type="button" class="nav-btn hidden" id="adminNav" data-view="admin">All bookings</button>
+      <span id="userLabel" class="user-label"></span>
+      <button type="button" id="logoutBtn" class="btn btn-ghost">Log out</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ========== LOGIN / REGISTER ========== -->
+    <section id="view-auth" class="view">
+      <div class="auth-wrap">
+        <div class="auth-intro">
+          <h1>Book a cab in under a minute.</h1>
+          <p>Enter your trip, see the fare before you confirm, and get your driver and booking ID instantly.</p>
+        </div>
+
+        <div class="card auth-card">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab active" data-tab="login" role="tab">Log in</button>
+            <button type="button" class="tab" data-tab="register" role="tab">Create account</button>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" autocomplete="username" placeholder="you@example.com">
+
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Your password">
+
+            <p id="loginMsg" class="msg" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block">Log in</button>
+          </form>
+
+          <form id="registerForm" class="hidden" novalidate>
+            <label for="regName">Full name</label>
+            <input type="text" id="regName" maxlength="60" autocomplete="name" placeholder="R. Kiran Kumar">
+
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" maxlength="80" autocomplete="email" placeholder="you@example.com">
+
+            <label for="regPhone">Phone number</label>
+            <input type="tel" id="regPhone" maxlength="10" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number">
+
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" maxlength="40" autocomplete="new-password" placeholder="At least 6 characters">
+
+            <p id="registerMsg" class="msg" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== BOOKING ========== -->
+    <section id="view-booking" class="view hidden">
+      <h2 class="page-title">Book a cab</h2>
+
+      <div class="booking-grid">
+        <div class="card">
+          <form id="bookingForm" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="bName">Passenger name</label>
+                <input type="text" id="bName" readonly>
+              </div>
+              <div class="field">
+                <label for="bPhone">Phone number</label>
+                <input type="tel" id="bPhone" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="bPickup">Pickup location</label>
+                <input type="text" id="bPickup" maxlength="100" placeholder="e.g. Nambur">
+              </div>
+              <div class="field">
+                <label for="bDrop">Drop location</label>
+                <input type="text" id="bDrop" maxlength="100" placeholder="e.g. Guntur Railway Station">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="bDate">Date</label>
+                <input type="date" id="bDate">
+              </div>
+              <div class="field">
+                <label for="bTime">Time</label>
+                <input type="time" id="bTime">
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="field">
+                <label for="bCab">Cab type</label>
+                <select id="bCab"></select>
+              </div>
+              <div class="field">
+                <label for="bDistance">Distance (km)</label>
+                <input type="number" id="bDistance" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 20">
+              </div>
+            </div>
+
+            <ul id="bookingErrors" class="error-list hidden" role="alert"></ul>
+
+            <div class="actions">
+              <button type="submit" class="btn btn-primary">Get fare estimate</button>
+              <button type="button" id="resetBtn" class="btn btn-ghost">Clear form</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="meter" id="resultPanel" aria-live="polite">
+          <div class="meter-empty">
+            <p class="meter-label">Fare meter</p>
+            <p class="meter-digits">₹ --</p>
+            <p class="meter-hint">Fill in the trip details and choose <strong>Get fare estimate</strong>. Your fare and driver will appear here.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========== HISTORY ========== -->
+    <section id="view-history" class="view hidden">
+      <h2 class="page-title">My bookings</h2>
+      <div class="card table-card" id="historyBox"></div>
+    </section>
+
+    <!-- ========== ADMIN ========== -->
+    <section id="view-admin" class="view hidden">
+      <h2 class="page-title">All bookings</h2>
+      <div class="stats" id="adminStats"></div>
+      <div class="card table-card" id="adminBox"></div>
+      <h3 class="sub-title">Drivers and vehicles</h3>
+      <div class="card table-card" id="driverBox"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    Cab Booking System &middot; Software Engineering ABL Project &middot; VVITU
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
